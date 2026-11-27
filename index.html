@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>END – Floating Keep-Awake Bookmarklet</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      padding: 32px 20px 80px;
+    }
+    .container { max-width: 740px; margin: 0 auto; }
+    h1 {
+      color: #00ffc8;
+      text-shadow: 0 0 12px rgba(0,255,200,.45);
+      letter-spacing: 0.1em;
+      font-size: 2.2rem;
+      margin-bottom: 0.2em;
+    }
+    .subtitle { color: #8a9ba8; margin-bottom: 2rem; }
+    .card {
+      background: rgba(16,20,30,.85);
+      border: 1px solid rgba(0,255,200,.22);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+    h2 { color: #00ffc8; font-size: 1.15rem; margin-top: 0; }
+    a { color: #00ffc8; }
+    code, .code-block {
+      background: rgba(0,255,200,.07);
+      border: 1px solid rgba(0,255,200,.12);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    code { padding: 2px 6px; }
+    .code-block {
+      display: block;
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 12px 0;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .btn {
+      display: inline-block;
+      margin: 8px 8px 8px 0;
+      padding: 14px 22px;
+      background: linear-gradient(145deg, rgba(0,255,200,.18), rgba(0,180,150,.1));
+      border: 1px solid rgba(0,255,200,.4);
+      border-radius: 12px;
+      color: #00ffc8;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.12);
+      color: #e6edf3;
+    }
+    ol { padding-left: 1.3em; }
+    li { margin-bottom: 10px; }
+    .note {
+      font-size: 0.9rem;
+      color: #8a9ba8;
+      border-left: 3px solid rgba(0,255,200,.35);
+      padding-left: 12px;
+      margin: 16px 0;
+    }
+    footer {
+      margin-top: 48px;
+      color: #6a7a88;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>END</h1>
+    <p class="subtitle">Floating control panel · Keep screen awake · Optimized for iPad Safari</p>
+
+    <div class="card">
+      <h2>Live Demo</h2>
+      <p>Tap the button to open the END panel on this page.</p>
+      <button class="btn" id="open-end">Open END Panel</button>
+      <a class="btn btn-secondary" href="demo.html">Open dedicated demo page →</a>
+    </div>
+
+    <div class="card">
+      <h2>Install on iPad Safari (Bookmarklet)</h2>
+      <ol>
+        <li>Select and <strong>copy</strong> the entire code block below (starts with <code>javascript:</code>).</li>
+        <li>In Safari, bookmark any page (e.g. this one) via the Share sheet → <strong>Add Bookmark</strong>.</li>
+        <li>Open Bookmarks → Edit → select the new bookmark.</li>
+        <li>Change the name to <strong>END</strong>.</li>
+        <li>Delete the URL and <strong>paste</strong> the copied <code>javascript:…</code> code.</li>
+        <li>Save. On any website open Bookmarks and tap <strong>END</strong>.</li>
+      </ol>
+      <p class="note">
+        Tip: On iPad it is often easier to copy the code on a computer, AirDrop / send it to the iPad, then paste into the bookmark editor.
+      </p>
+      <textarea class="code-block" id="bookmarklet-code" readonly rows="6"></textarea>
+      <button class="btn" id="copy-btn">Copy Bookmarklet</button>
+    </div>
+
+    <div class="card">
+      <h2>Features</h2>
+      <ul>
+        <li>Dark neon gaming UI (turquoise / neon green)</li>
+        <li>Draggable panel (touch + mouse)</li>
+        <li>Minimize → floating “END” button · Restore · Close</li>
+        <li><strong>KEEP AWAKE</strong> via Screen Wake Lock API</li>
+        <li>Status: ACTIVE / INACTIVE</li>
+        <li>Permission only requested on button tap</li>
+        <li>Re-acquires lock when tab becomes visible again (if previously active)</li>
+        <li>No external dependencies · No login · No paid APIs</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Important notes (iPad / Safari)</h2>
+      <ul>
+        <li>The Screen Wake Lock API is supported in modern Safari, but iPadOS power management, Low Power Mode, and system settings can still release or prevent the lock.</li>
+        <li>This tool never bypasses security or system restrictions.</li>
+        <li>If the lock is denied, you will see a clear message in the toast.</li>
+        <li>Works best when the page is in the foreground and the device is not in a restricted power state.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Repository files</h2>
+      <ul>
+        <li><code>index.html</code> – this page</li>
+        <li><code>demo.html</code> – clean test page</li>
+        <li><code>style.css</code> – styles</li>
+        <li><code>script.js</code> – full readable source</li>
+        <li><code>end-bookmarklet-source.js</code> – compact source used for the bookmarklet</li>
+        <li><code>bookmarklet.txt</code> – ready-to-paste <code>javascript:…</code> string</li>
+        <li><code>README.md</code> – documentation</li>
+      </ul>
+    </div>
+
+    <footer>
+      Project <strong>END</strong> · Developer: Alessio · MIT License
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load bookmarklet text
+    fetch("bookmarklet.txt")
+      .then(r => r.text())
+      .then(t => {
+        document.getElementById("bookmarklet-code").value = t.trim();
+      })
+      .catch(() => {
+        document.getElementById("bookmarklet-code").value = "Could not load bookmarklet.txt – open the file directly.";
+      });
+
+    document.getElementById("open-end").addEventListener("click", function () {
+      if (window.__END_SHOW__) window.__END_SHOW__();
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", function () {
+      const ta = document.getElementById("bookmarklet-code");
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(ta.value).then(function () {
+        const b = document.getElementById("copy-btn");
+        b.textContent = "Copied!";
+        setTimeout(() => b.textContent = "Copy Bookmarklet", 2000);
+      }).catch(function () {
+        // Fallback
+        document.execCommand("copy");
+        alert("Copied (fallback). Paste into a Safari bookmark URL field.");
+      });
+    });
+  </script>
+</body>
+</html>
