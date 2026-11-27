@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>END – Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0a0c12 0%, #121820 50%, #0d1520 100%);
+      color: #e8f0f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 {
+      color: #00ffc8;
+      text-shadow: 0 0 16px rgba(0,255,200,.4);
+      letter-spacing: 0.15em;
+      font-size: 2.5rem;
+      margin-bottom: 0.3em;
+    }
+    p { color: #8a9ba8; max-width: 420px; }
+    .btn {
+      margin-top: 28px;
+      padding: 16px 28px;
+      background: linear-gradient(145deg, rgba(0,255,200,.2), rgba(0,180,150,.1));
+      border: 1px solid rgba(0,255,200,.45);
+      border-radius: 14px;
+      color: #00ffc8;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); }
+    a { color: #00ffc8; font-size: 0.9rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>END</h1>
+  <p>Demo page. Use the button below or the bookmarklet to open the floating control panel. Test drag, minimize, restore, close and KEEP AWAKE.</p>
+  <button class="btn" id="launch">Launch END Panel</button>
+  <p style="margin-top:32px"><a href="index.html">← Back to installation & docs</a></p>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("launch").addEventListener("click", function () {
+      if (window.__END_SHOW__) window.__END_SHOW__();
+    });
+    // Auto-open once for convenience on demo page
+    setTimeout(function () {
+      if (window.__END_SHOW__) window.__END_SHOW__();
+    }, 400);
+  </script>
+</body>
+</html>
